@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio de Vassir - BUT Informatique</title>
+    <style>
+        /* --- VARIABLES DE COULEURS CLAIRES --- */
+        :root {
+            --bg-color: #ffffff;
+            --surface-color: #f4f8fa;
+            --primary-color: #0056b3;
+            --secondary-color: #4a90e2;
+            --text-color: #333333;
+            --text-light: #666666;
+            --border-color: #d1e2f3;
+        }
+
+        /* --- STYLES GENERAUX --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin-top: 8px;
+            border-radius: 2px;
+        }
+
+        .user-name {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- ACCUEIL / PRESENTATION --- */
+        #accueil {
+            padding-top: 140px;
+            background: linear-gradient(180deg, #eef5fc 0%, #ffffff 100%);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .intro-text p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* QUALITES ET COMPETENCES */
+        .sidebar-box {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .sidebar-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .sidebar-box h3:not(:first-child) {
+            margin-top: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .tags li {
+            background-color: #e2eefc;
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .qualities-list {
+            list-style: none;
+        }
+
+        .qualities-list li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 15px;
+            font-size: 0.9rem;
+        }
+
+        .qualities-list li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* --- PROJETS --- */
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        details {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        details[open] {
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 86, 179, 0.05);
+        }
+
+        summary {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            cursor: pointer;
+            outline: none;
+            user-select: none;
+            padding: 5px 0;
+        }
+
+        summary:hover {
+            color: var(--secondary-color);
+        }
+
+        .project-content {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .project-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        /* --- OBJECTIFS --- */
+        .objectifs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .objectif-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .objectif-card h3 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .objectif-card p {
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* --- EXPERIENCE PROFESSIONNELLE --- */
+        .xp-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 40px;
+        }
+
+        .xp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .xp-title h3 {
+            color: var(--text-color);
+            font-size: 1.4rem;
+        }
+
+        .xp-company {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .xp-date {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .xp-body h4 {
+            margin: 15px 0 8px 0;
+            color: var(--primary-color);
+            font-size: 1.05rem;
+        }
+
+        .xp-body p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            background-color: var(--surface-color);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .intro-grid, .objectifs-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 0;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+            #accueil {
+                padding-top: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU DE NAVIGATION -->
+    <header>
+        <nav class="container">
+            <div class="logo">Portfolio de Vassir</div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#objectifs">Objectifs</a></li>
+                <li><a href="#experience">Expérience Professionnelle</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECTION ACCUEIL / PRESENTATION -->
+    <section id="accueil">
+        <div class="container intro-grid">
+            <div class="intro-text">
+                <span class="user-name">Vassir CHAFI RAHAMATTOULLA</span>
+                <h2>Présentation Personnelle</h2>
+                <p>Passionné par l'informatique et par les jeux vidéo depuis mon plus jeune âge, il m'a été naturel de me tourner vers ce domaine. J'ai 20 ans et je suis actuellement en Bachelor Universitaire et Technologique (BUT) en informatique à l'Université de Sorbonne Paris Nord où je développe mes compétences en programmation. Étant curieux et rigoureux, je veux toujours comprendre ce qui m'entoure, plus particulièrement le fonctionnement des technologies qui m'entourent. C'est ainsi un objectif pour moi. C'est pour cela que j'apprécie particulièrement l'apprentissage des langues de programmation car cela me permet de mieux savoir comment fonctionnent les technologies que j'utilise tous les jours.</p>
+                <p>Lorsque je ne code pas, je pratique du Volley-ball au niveau régional. Ce sport a joué un rôle important pour devenir la personne que je suis. Il m'a inculqué l'esprit d'équipe et la discipline qui sont des valeurs que je transpose également dans mes projets informatiques.</p>
+                
+                <p>Je suis quelqu’un qui est rigoureux et organisé. Je me débrouille toujours pour structurer le déroulement de mes journées à l'avance pour que tout se passe bien. En informatique, je m’organise en structurant proprement les codes que je réalise mais également en gérant le temps afin de pouvoir tout rendre à temps.</p>
+                <p>Plus encore, je suis une personne fiable. Si lors d’un projet il faut que je finisse ma partie avant une date précise, mes camarades savent qu’ils peuvent compter sur moi sans problèmes.</p>
+                <p>Je suis également une personne coopérante. En effet, s’il y a un désaccord lors d’un projet, je ne cherche pas à avoir raison et à appliquer à tout ce à quoi je pense, mais je vais plutôt trouver un compromis pour que tout le monde soit d’accord.</p>
+                <p>Je suis aussi une personne qui apprécie aider. Si un camarade est bloqué lors d’un TP ou lors d’un projet, je n’hésiterai pas à aller l’aider si je suis en capacité de le faire. Si je comprends bien une notion avant un contrôle, je n’hésite pas à partager ce que j’ai compris avec mes camarades pour leur faire part de mes connaissances.</p>
+                
+                <p>Toutes les expériences vécues durant ces deux années de BUT informatique mais également lors de mon stage au Laboratoire Informatique de Paris Nord (LIPN) me poussent à me spécialiser dans le domaine de la programmation full-stack mais également dans le domaine de l'intelligence artificielle. Ces domaines m'intéressent car on touche à tous les aspects permettant de réaliser un projet. On ne s'intéresse pas qu'au visuel ou au fonctionnement mais on veut que le tout soit cohérent. De plus, l'intelligence artificielle prend aujourd'hui une grande place dans notre apprentissage, c'est pour cela que je souhaite également mieux la comprendre.</p>
+                <p>Cette deuxième année de BUT m'a permis de monter en compétence. En effet, nous avons tout d'abord approfondi tous les langages que nous avons abordés lors de la première année, mais plus encore, nous avons appris de nouveaux langages ce qui m'a permis d'agrandir ma palette de connaissances en informatique. Plus que les connaissances informatiques, nous avons également amélioré l'aspect de management et de communication.</p>
+            </div>
+            
+            <!-- BLOC COMPETENCES, OUTILS & INFOS -->
+            <div class="sidebar-box">
+                <h3>Langages</h3>
+                <ul class="tags">
+                    <li>Python</li>
+                    <li>SQL</li>
+                    <li>Java</li>
+                    <li>JavaScript</li>
+                    <li>HTML / CSS</li>
+                    <li>C</li>
+                    <li>Liquid / Jinja</li>
+                    <li>Bash</li>
+                    <li>RISC (Assembleur)</li>
+                </ul>
+
+                <h3>Frameworks & Techs</h3>
+                <ul class="tags">
+                    <li>Flask</li>
+                    <li>Vue.js</li>
+                    <li>Dev Mobile</li>
+                    <li>WordPress</li>
+                </ul>
+
+                <h3>Outils Maîtrisés</h3>
+                <ul class="tags">
+                    <li>Git / GitLab</li>
+                    <li>Jekyll</li>
+                    <li>Android Studio</li>
+                    <li>Canva</li>
+                    <li>Word</li>
+                </ul>
+
+                <h3>Systèmes</h3>
+                <ul class="tags">
+                    <li>Linux (Ubuntu, Debian)</li>
+                    <li>Windows</li>
+                </ul>
+
+                <h3>Langues</h3>
+                <ul class="tags">
+                    <li>Français (Maternelle)</li>
+                    <li>Anglais (B2)</li>
+                    <li>Tamoul (B2)</li>
+                </ul>
+
+                <h3>Qualités</h3>
+                <ul class="qualities-list">
+                    <li><strong>Rigoureux & Organisé :</strong> Gestion du temps et structuration propre des codes.</li>
+                    <li><strong>Fiable & Coopérant :</strong> Respect des deadlines de groupe et recherche de compromis.</li>
+                    <li><strong>Sens de l'entraide :</strong> Partage volontaire des connaissances et soutien aux camarades.</li>
+                    <li><strong>Esprit d'équipe :</strong> Cultivé via le Volley-ball régional et l'arbitrage académique.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION PROJETS -->
+    <section id="projets">
+        <div class="container">
+            <h2>Mes Projets</h2>
+            <div class="projects-list">
+                
+                <!-- SAE S3 -->
+                <details>
+                    <summary>Mnemosyne (Partie 1)</summary>
+                    <div class="project-content">
+                        <p>Le projet que nous avons réalisé lors du S3 consistait à concevoir une application web qui permet de suivre des cohortes d'étudiants. Une cohorte d'étudiants est un ensemble d'étudiants qui étudient la même formation au cours d'une même année. L'enjeu principal était de concevoir un outil d'aide au pilotage pédagogique capable d'automatiser l'importation de fichiers de jurys complexes afin de générer une visualisation dynamique et interactive, sous forme de diagramme de Sankey, des parcours de réussite, de redoublement ou de réorientation des étudiants.</p>
+                        <p>Me concernant, lors de ce projet, j'ai joué un rôle important dans la conception de la base de données ; que ce soit la réalisation du modèle entité association (MEA) ou le peuplement de cette dernière par l'intermédiaire d'un script. La base de données est un élément crucial de ce projet dans le sens où c'est dans cette dernière que nous retrouvons toutes les informations concernant les étudiants. Bien ranger ces données fournies par les professeurs garantit ainsi partiellement la réussite de ce projet. Une fois la réalisation de cette dernière terminée, j'ai partagé toutes les connaissances acquises que j'avais obtenues avec ce travail au reste du groupe. J'ai donc par la suite aidé mon camarade qui s'occupait de transférer les informations de la base de données vers le site. En effet, en réalisant le travail de la base de données, je connais parfaitement la structure de cette dernière donc j'ai pu apporter une grande aide.</p>
+                        <p>Ces différentes réalisations lors de ce projet m'ont permis de monter en compétence dans différents aspects. Premièrement, la réalisation de la base de données m'a naturellement permis de m'améliorer en SQL ainsi qu'en synthétisation de données. En effet, tout concevoir soi-même de a à z ne peut que me permettre de m'améliorer sur cette notion. Plus encore, le fait d'expliquer le fonctionnement à mon camarade m'a également permis d'améliorer ma manière de communiquer et d'expliquer. J'ai en effet su expliquer mes réalisations en réussissant à vulgariser mes propos.</p>
+                        <p>Bien que le rendu du projet était cohérent et fonctionnel, il y avait tout de même des aspects à améliorer. Ces améliorations ont été le cœur de notre projet lors du S4.</p>
+                    </div>
+                </details>
+
+                <!-- SAE S4 -->
+                <details>
+                    <summary>Mnemosyne (Partie 2)</summary>
+                    <div class="project-content">
+                        <p>En effet, lors du S4, notre projet consistait à repartir d'un projet du S3 de n'importe quel groupe afin de l'améliorer. Pour ce faire, il fallait dans un premier temps analyser tous les projets afin de choisir celui qui semble le plus judicieux à améliorer. Il fallait donc élaborer différents critères et découvrir les points forts et les points faibles de chaque projet pour arriver à un choix final.</p>
+                        <p>Comme lors du projet du S3, j'ai encore eu un rôle essentiel lors de la refonte de la base de données. En effet, la base de données était l'un des points d'amélioration que l'on a relevé lors des analyses. On s'est rendu compte que la base de données que l'on avait faite pouvait être encore plus complète afin d'avoir un résultat beaucoup plus cohérent. Je me suis donc intéressé aux bases de données de tous les groupes pour en tirer le meilleur de chacun des projets. Comme au S3 encore, j'ai ensuite dû partager ce que j'ai appris à mon groupe. Le travail réalisé lors du S4, qui peut sembler similaire au travail réalisé au S3, est en réalité bien différent. Ce n'était plus totalement un travail de réflexion mais c'était un travail d'analyse.</p>
+                        <p>Cela m'a ainsi permis d'affiner mon esprit d'analyse. J'ai appris à avoir un regard extérieur sur tous les projets et à tirer le meilleur de ces derniers. J'ai donc pu approfondir mes connaissances que j'ai pu acquérir lors du S3 tout en développant mon esprit d'analyse.</p>
+                    </div>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION OBJECTIFS -->
+    <section id="objectifs">
+        <div class="container">
+            <h2>Mes Objectifs</h2>
+            <div class="objectifs-grid">
+                <div class="objectif-card">
+                    <h3>Court terme</h3>
+                    <p>A court terme, mon objectif est de trouver une alternance pour la 3ème année de BUT. Pour ce faire, je postule à plusieurs et je vais à différents événements dans lesquels on peut retrouver des entreprises. J’ai par exemple été à l’exposition de Vivatech.</p>
+                </div>
+                <div class="objectif-card">
+                    <h3>Moyen terme</h3>
+                    <p>A moyen terme, j’envisage d’intégrer une école d’ingénieur ou un master après ma formation du BUT. J’espère intégrer une des deux formations en ayant une alternance.</p>
+                </div>
+                <div class="objectif-card">
+                    <h3>Long terme</h3>
+                    <p>Enfin à long terme, je ne me positionne pas clairement dans un métier ou une situation en particulier, mais je me vois bien en tant que développeur full-stack.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION EXPÉRIENCE PROFESSIONNELLE -->
+    <section id="experience">
+        <div class="container">
+            <h2>Expérience Professionnelle</h2>
+            <div class="xp-card">
+                <div class="xp-header">
+                    <div class="xp-title">
+                        <h3>Stagiaire en développement logiciel (Dev-Team)</h3>
+                        <span class="xp-company">Laboratoire d'Informatique de Paris Nord (LIPN)</span>
+                    </div>
+                    <div class="xp-date">Février 2026 - Avril 2026</div>
+                </div>
+                <div class="xp-body">
+                    <p>J'ai eu l'occasion de réaliser ma première expérience professionnelle au Laboratoire d'Informatique de Paris Nord (LIPN) dans le cadre de mon stage de huit semaines lors de la deuxième année de BUT Informatique. Ce projet a été pour moi l'opportunité de découvrir le monde de l'entreprise et de me former, tant sur le plan technique que professionnel.</p>
+                    <p>J'ai intégré la dev-team du LIPN, l'équipe de développement logiciel. J'ai été chargé de la refonte et de l'automatisation du site internet officiel du laboratoire. J'ai mené ce projet en autonomie sur la partie technique tout en collaborant étroitement avec une équipe d'ingénieurs de recherche qui ont été un pilier pour la réussite de mes missions, notamment grâce à leurs précieux conseils. Pour réaliser ce projet, j'ai développé une architecture statique sous Jekyll couplée au langage Liquid. J'ai également conçu des scripts Python connectés à l'API de Nextcloud pour automatiser la synchronisation des contenus. Travaillant au cœur d'une équipe d'ingénieurs, j'ai dû adopter la méthodologie GitFlow.</p>
+                    <p>Lors de ce stage, j'ai pu monter en compétences sur différents points. Cette expérience au LIPN m'a permis d'améliorer significativement mes compétences techniques et professionnelles, en parfaite adéquation avec le référentiel du BUT Informatique. Sur le plan du développement et de l'optimisation d'applications (Compétences 1 et 2), j'ai enrichi ma palette technique en maîtrisant l'écosystème Jekyll et le langage Liquid, tout en perfectionnant mes compétences en scripting Python pour la gestion et l'automatisation de flux de données via l'API Nextcloud (Compétence 3).</p>
+                    <p>Au-delà du code, cette expérience au sein de la dev-team a considérablement fait évoluer ma posture pour le travail en équipe informatique (Compétence 5) : j'ai corrigé et renforcé ma rigueur organisationnelle en appliquant strictement la méthodologie GitFlow lors des revues de code sur GitLab, et j'ai développé une solide autonomie dans la planification et la gestion de mes priorités via les Boards Mattermost (Compétence 6). Enfin, alterner entre l'entraide en présentiel et deux semaines de télétravail a développé mon adaptabilité et ma communication, me permettant de valider pleinement ma capacité à mener un projet informatique jusqu'à son déploiement officiel en production.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 - Portfolio de Vassir - BUT Informatique. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
